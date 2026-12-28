@@ -18,7 +18,37 @@ db = SQLAlchemy(app)
 
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
 ADMIN_PASSWORD_HASH = os.environ.get("ADMIN_PASSWORD_HASH", "")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "")
 
+def send_telegram_notification(order):
+    if not TELEGRAM_BOT_TOKEN or not TELEGRAM_CHAT_ID:
+        return
+
+    message = (
+        "🔔 MAH SYSTEMS — YENİ SİFARİŞ!\n\n"
+        f"👤 Müştəri: {order.name}\n"
+        f"📞 Telefon: {order.phone}\n"
+        f"🛠 Xidmət: {order.service}\n"
+        f"📍 Ünvan: {order.address}\n"
+        f"📝 Əlavə məlumat: {order.details or 'Yoxdur'}"
+    )
+
+    data = urlencode({
+        "chat_id": TELEGRAM_CHAT_ID,
+        "text": message
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage",
+        data=data
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=8) as response:
+            response.read()
+    except Exception:
+        app.logger.exception("Telegram bildirişi göndərilmədi")
 class Order(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(120), nullable=False)
@@ -52,6 +82,8 @@ def order_form():
                       address=address, details=details)
         db.session.add(order)
         db.session.commit()
+send_telegram_notification(order)
+return render_template("success.html")
         return render_template("success.html")
     return render_template("order_form.html")
 
