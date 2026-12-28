@@ -84,7 +84,6 @@ def order_form():
         db.session.commit()
 send_telegram_notification(order)
 return render_template("success.html")
-        return render_template("success.html")
     return render_template("order_form.html")
 
 @app.route("/admin/login", methods=["GET", "POST"])
