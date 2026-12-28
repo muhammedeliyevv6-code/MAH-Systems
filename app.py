@@ -58,8 +58,7 @@ def login():
     if request.method == "POST":
         username = request.form.get("username", "").strip()
         password = request.form.get("password", "")
-        print("LOGIN CHECK:", repr(username), len(password), username == ADMIN_USERNAME)
-
+       
         if (username == ADMIN_USERNAME and ADMIN_PASSWORD_HASH
                 and check_password_hash(ADMIN_PASSWORD_HASH, password)):
             session["admin_logged_in"] = True
