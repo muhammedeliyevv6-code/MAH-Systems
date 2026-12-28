@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<section class="panel"><h1>Kamera xidməti üçün sifariş</h1>
+<p>Əlaqə məlumatlarınızı göndərin. Sizinlə əlaqə saxlayıb detalları və qiyməti razılaşdıracağıq. Onlayn ödəniş tələb olunmur.</p>
+<form method="post">
+<label>Ad və soyad *<input name="name" maxlength="120" required></label>
+<label>Telefon nömrəsi *<input name="phone" type="tel" maxlength="40" placeholder="050 123 45 67" required></label>
+<label>Xidmət növü *<select name="service" required><option value="">Seçin</option>
+<option>IP kamera quraşdırılması</option><option>Analoq kamera quraşdırılması</option>
+<option>Kamera təmiri</option><option>Kamera satışı</option><option>Telefondan izləmə qurulması</option><option>Digər</option></select></label>
+<label>Ünvan *<input name="address" maxlength="250" required></label>
+<label>Əlavə məlumat<textarea name="details" rows="4" maxlength="2000" placeholder="Neçə kamera lazımdır? Problem nədir?"></textarea></label>
+<button type="submit">Sifariş göndər</button></form>
+<p class="small">Məlumatlar yalnız sifarişinizlə bağlı sizinlə əlaqə saxlamaq üçün istifadə olunur.</p>
+</section>{% endblock %}

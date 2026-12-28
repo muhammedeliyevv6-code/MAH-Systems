@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<section class="panel wide">
+<div class="topline"><div><h1>Sifarişlər</h1><p>Yeni müraciətləri burada izləyin.</p></div><a href="{{ url_for('logout') }}">Çıxış</a></div>
+<div class="tablewrap"><table><thead><tr><th>Tarix</th><th>Müştəri</th><th>Telefon</th><th>Xidmət / ünvan</th><th>Status</th><th>Əlaqə</th><th></th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.created_at.strftime('%d.%m.%Y %H:%M') if o.created_at else '' }}</td>
+<td>{{ o.name }}</td><td>{{ o.phone }}</td><td><b>{{ o.service }}</b><br>{{ o.address }}<br><small>{{ o.details }}</small></td>
+<td><form method="post" action="{{ url_for('update_status', order_id=o.id) }}"><select name="status" onchange="this.form.submit()">
+{% for s in ["Yeni sifariş","Əlaqə saxlanılıb","Görüş təyin edilib","Qiymət razılaşdırılıb","İş tamamlanıb","Ləğv edilib"] %}
+<option {% if o.status == s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td>
+<td><a class="wa" target="_blank" rel="noopener" href="{{ whatsapp_link(o.phone, o.name) }}">WhatsApp aç</a></td>
+<td><form method="post" action="{{ url_for('delete_order', order_id=o.id) }}" onsubmit="return confirm('Sifariş silinsin?')"><button class="danger">Sil</button></form></td></tr>
+{% else %}<tr><td colspan="7">Hələ sifariş yoxdur.</td></tr>{% endfor %}
+</tbody></table></div></section>{% endblock %}
